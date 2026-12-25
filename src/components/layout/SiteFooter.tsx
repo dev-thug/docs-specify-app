@@ -1,10 +1,12 @@
 import { SpecifyWordmark } from "@/components/brand/SpecifyLogo";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/lib/i18n";
+import { withDocsSource } from "@/lib/product-link";
 import { PRODUCT_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 // 사이트 하단 — 제품·정책 원천 페이지(specify.app)로 연결한다.
 export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary["footer"] }) {
+  const productHref = (path: string) => withDocsSource(`${PRODUCT_URL}${path}`, { locale, placement: "footer" });
   const columns = [
     {
       title: dict.product,
@@ -12,16 +14,15 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary[
         { label: dict.design, href: `/${locale}/guides/doc-projects` },
         { label: dict.certify, href: `/${locale}/guides/medical-device-docs` },
         { label: dict.mcp, href: `/${locale}/mcp/overview` },
-        { label: dict.home, href: `${PRODUCT_URL}/${locale}` },
-        { label: dict.pricing, href: `${PRODUCT_URL}/${locale}/pricing` },
-        { label: dict.blog, href: `${PRODUCT_URL}/${locale}/blog` },
+        { label: dict.home, href: productHref(`/${locale}`) },
+        { label: dict.pricing, href: productHref(`/${locale}/pricing`) },
       ],
     },
     {
       title: dict.legal,
       links: [
-        { label: dict.privacy, href: `${PRODUCT_URL}/${locale}/privacy` },
-        { label: dict.terms, href: `${PRODUCT_URL}/${locale}/terms` },
+        { label: dict.privacy, href: productHref(`/${locale}/privacy`) },
+        { label: dict.terms, href: productHref(`/${locale}/terms`) },
       ],
     },
     {

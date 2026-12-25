@@ -12,7 +12,7 @@ Specify 공식 문서 사이트. Next.js 16 App Router + `@next/mdx`, Tailwind v
   측정하지 않은 모델은 측정하지 않았다고 쓴다.
 - 디자인 토큰은 Specify `src/app/globals.css` 미러다. 역할 토큰 클래스만 쓰고 hex·Tailwind 팔레트 클래스를 쓰지 않는다. hover 에 lift(translate/scale)를 넣지 않는다.
 - UI 문자열은 `src/i18n/<locale>.ts` 사전으로만 노출한다. 코드 주석은 한국어.
-- 검증: `npm run validate` (typecheck + lint + build). UI 변경은 브라우저에서 라이트·다크·모바일을 확인한다.
+- 검증: `npm run validate` (typecheck + lint + build + 링크 검사). UI 변경은 브라우저에서 라이트·다크·모바일을 확인한다.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

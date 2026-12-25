@@ -77,6 +77,22 @@ MDX 예시:
 - `/<lang>/search-index.json` — ⌘K 검색 색인 (빌드 시 정적 생성)
 - `/sitemap.xml`, `/robots.txt` — 프리뷰 배포(`VERCEL_ENV !== production`)는 색인을 막는다
 
+## 가입 링크와 유입 출처
+
+이 사이트에는 분석 도구가 없다. specify.app 으로 나가는 링크에 `utm_*` 를 붙이고, 도착한 specify.app 의 기존 계측이 읽는다.
+링크는 `src/lib/product-link.ts` 의 `signupHref`·`withDocsSource` 로만 만든다. MDX 본문의 `https://specify.app/...` 링크에는 자동으로 붙는다.
+
+| 파라미터 | 값 | 남는 곳 |
+|---|---|---|
+| `utm_source` / `utm_medium` | `docs` / `referral` | 페이지뷰, `signup_completed` |
+| `utm_campaign` | `docs_header`·`docs_mobile_menu`·`docs_page_end`·`docs_body`·`docs_footer` | 페이지뷰, `signup_completed` |
+| `utm_content` | 문서 slug(`navigation.ts` 에 있는 값만, 푸터·404 는 없음) | 페이지뷰 |
+
+방문자가 연 주소의 쿼리·해시나 없는 경로는 싣지 않는다. specify.app 은 첫 유입만 보존하므로, 다른 경로로 먼저 방문한 사람의
+가입은 `signup_completed` 에서 문서 유입으로 잡히지 않는다. 그 경우 문서에서 온 방문은 페이지뷰의 `utm_source=docs` 로 본다.
+
+`npm run check:links` 는 빌드 결과에서 내부 링크·앵커, 제품 경로, 가입 버튼, 위 규약을 검사한다(`npm run validate` 에 포함).
+
 ## 디자인 시스템 동기화
 
 `src/app/globals.css` 의 토큰 값, `src/components/ui/button.tsx`, `public/logo.png`·`public/fonts/`·`public/favicons/` 는

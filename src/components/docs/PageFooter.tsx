@@ -1,11 +1,13 @@
 import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/lib/i18n";
 import { getPrevNext, pageHref } from "@/lib/navigation";
+import { signupHref } from "@/lib/product-link";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
-// 문서 하단 — 개선 의견 경로와 이전/다음 페이지.
+// 문서 하단 — 가입 안내, 개선 의견 경로와 이전/다음 페이지.
 export function PageFooter({
   locale,
   slug,
@@ -22,6 +24,23 @@ export function PageFooter({
 
   return (
     <footer className="mt-16 flex flex-col gap-8">
+      <section
+        aria-labelledby="docs-signup-title"
+        className="flex flex-col gap-4 rounded-2xl border border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div className="flex flex-col gap-1">
+          <h2 id="docs-signup-title" className="text-base font-semibold text-foreground">
+            {dict.signupTitle}
+          </h2>
+          <p className="text-sm text-muted-foreground">{dict.signupDescription}</p>
+        </div>
+        <Button asChild className="self-start sm:self-auto">
+          <a href={signupHref({ locale, placement: "page_end", slug })} target="_blank" rel="noopener noreferrer">
+            {dict.signupCta}
+          </a>
+        </Button>
+      </section>
+
       <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">{dict.feedback}</p>
         <a
