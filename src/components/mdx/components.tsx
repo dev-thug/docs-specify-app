@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/i18n";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
+import { withDocsSource } from "@/lib/product-link";
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
@@ -63,13 +64,15 @@ function Table({ children, ...props }: ComponentProps<"table">) {
 }
 
 /** 로케일 사전을 받아 MDX 컴포넌트 맵을 만든다 — 페이지에서 `<Content components={...} />` 로 넘긴다 */
-export function createMdxComponents(dict: Pick<Dictionary, "code">, locale: Locale = DEFAULT_LOCALE): MDXComponents {
+export function createMdxComponents(dict: Pick<Dictionary, "code">, locale: Locale = DEFAULT_LOCALE, slug?: string): MDXComponents {
+  // 본문에서 specify.app 으로 나가는 링크도 출처를 구분한다
+  const source = { locale, placement: "body", slug } as const;
   return {
     Screenshot: createScreenshot(locale),
     h2: heading("h2"),
     h3: heading("h3"),
     h4: heading("h4"),
-    a: DocLink,
+    a: ({ href = "", ...props }: ComponentProps<"a">) => <DocLink href={withDocsSource(href, source)} {...props} />,
     table: Table,
     pre: (props: ComponentProps<"pre">) => (
       <CodeBlock copyLabel={dict.code.copy} copiedLabel={dict.code.copied} {...props} />

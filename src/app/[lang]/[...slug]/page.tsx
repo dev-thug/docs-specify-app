@@ -109,7 +109,7 @@ export default async function DocPage({ params }: PageProps) {
         </header>
 
         <div className="docs-prose">
-          <Content components={createMdxComponents(dict, lang)} />
+          <Content components={createMdxComponents(dict, lang, slug)} />
         </div>
 
         <PageFooter locale={lang} slug={slug} title={page.title} dict={dict.page} />

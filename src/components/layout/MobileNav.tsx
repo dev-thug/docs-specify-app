@@ -7,11 +7,21 @@ import { SpecifyWordmark } from "@/components/brand/SpecifyLogo";
 import { Button } from "@/components/ui/button";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/lib/i18n";
+import { signupHref, withDocsSource } from "@/lib/product-link";
 import { PRODUCT_URL } from "@/lib/site";
 import { SidebarNav } from "./SidebarNav";
 
 // 모바일·태블릿(<1024px) 탐색 시트 — 전체 탭을 섹션별로 펼쳐 보여준다.
-export function MobileNav({ locale, dict }: { locale: Locale; dict: Pick<Dictionary, "header" | "sidebar"> }) {
+export function MobileNav({
+  locale,
+  slug,
+  dict,
+}: {
+  locale: Locale;
+  slug: string;
+  dict: Pick<Dictionary, "header" | "sidebar">;
+}) {
+  const source = { locale, placement: "mobile_menu", slug } as const;
   const [open, setOpen] = useState(false);
 
   return (
@@ -49,9 +59,14 @@ export function MobileNav({ locale, dict }: { locale: Locale; dict: Pick<Diction
           <nav aria-label={dict.sidebar.aria} className="panel-scroll-subtle flex-1 overflow-y-auto px-3 pt-4 pb-6">
             <SidebarNav locale={locale} showAllTabs onNavigate={() => setOpen(false)} />
           </nav>
-          <div className="border-t border-border p-4">
+          <div className="flex flex-col gap-2 border-t border-border p-4">
             <Button asChild className="w-full">
-              <a href={PRODUCT_URL} target="_blank" rel="noopener noreferrer">
+              <a href={signupHref(source)} target="_blank" rel="noopener noreferrer">
+                {dict.header.signUp}
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="w-full">
+              <a href={withDocsSource(PRODUCT_URL, source)} target="_blank" rel="noopener noreferrer">
                 {dict.header.openApp}
                 <ArrowUpRight className="size-3.5" aria-hidden />
               </a>
